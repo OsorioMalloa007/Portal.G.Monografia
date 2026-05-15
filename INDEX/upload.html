@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload de Monografia - Portal de Monografia</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Estilos específicos para a página de upload */
+        .upload-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        .upload-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .upload-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--violet) 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .upload-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .upload-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .upload-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: border-color var(--transition);
+            background: var(--bg);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--violet);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg);
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--violet);
+            background: var(--violet-pale);
+        }
+
+        .file-upload-area.drag-over {
+            border-color: var(--gold);
+            background: rgba(232, 160, 32, 0.1);
+        }
+
+        .file-upload-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .file-upload-text {
+            color: var(--text-mid);
+            margin-bottom: 8px;
+        }
+
+        .file-upload-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .selected-file {
+            margin-top: 16px;
+            padding: 12px;
+            background: var(--violet-pale);
+            border-radius: var(--radius-sm);
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .selected-file.show {
+            display: flex;
+        }
+
+        .remove-file {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: var(--navy);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background: var(--violet);
+        }
+
+        .btn-secondary {
+            flex: 1;
+            background: var(--bg2);
+            color: var(--text-mid);
+            padding: 14px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 24px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .user-info-header {
+            background: var(--surface);
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .user-welcome {
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid var(--border);
+            padding: 6px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            color: var(--text-mid);
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        @media (max-width: 768px) {
+            .upload-body {
+                padding: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header igual ao index.html -->
+    <div class="header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-img">
+                    <img src="../img/images.png" alt="Logo da Univercidade">
+                </div>
+            </div>
+            <div class="titles">
+                <h1>PORTAL DE MONOGRAFIA</h1>
+                <h2>UNIVERCIDADE DE CIENCIAS E TECNOLOGIA JOAQUEM ALBERTO CHISSANO</h2>
+            </div>
+            <div class="nav-links">
+                <a href="pagina-inicial.html">Início</a>
+                <a href="cadastro.html">Cadastro</a>
+                <a href="login.html">Login</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="language.html">Idioma</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="search-bar" role="search">
+            <input type="text" id="searchInput" placeholder="Pesquisar monografias..." aria-label="Pesquisar">
+            <button onclick="doSearch()" aria-label="Pesquisar">🔍</button>
+        </div>
+    </div>
+
+    <!-- Informações do usuário logado -->
+    <div class="user-info-header" id="userInfoHeader" style="display: none;">
+        <div class="user-welcome" id="userWelcome"></div>
+        <button class="logout-btn" onclick="logout()">Sair da conta</button>
+    </div>
+
+    <!-- Container de Upload -->
+    <div class="upload-container">
+        <div class="upload-card">
+            <div class="upload-header">
+                <h1>📤 Upload de Monografia</h1>
+                <p>Compartilhe seu trabalho acadêmico com a comunidade</p>
+            </div>
+            <div class="upload-body">
+                <div id="alertMessage" class="alert"></div>
+
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label for="title">Título da Monografia *</label>
+                        <input type="text" id="title" name="title" required placeholder="Digite o título completo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="author">Autor(es) *</label>
+                        <input type="text" id="author" name="author" required placeholder="Nome completo do autor">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Ano de Publicação *</label>
+                        <select id="year" name="year" required>
+                            <option value="">Selecione o ano</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Curso</label>
+                        <input type="text" id="course" name="course" placeholder="Ex: Engenharia Informática">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="advisor">Orientador</label>
+                        <input type="text" id="advisor" name="advisor" placeholder="Nome do orientador">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="abstract">Resumo da Monografia</label>
+                        <textarea id="abstract" name="abstract" placeholder="Digite um breve resumo do trabalho..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Categoria *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Selecione a categoria</option>
+                            <option value="monografia">Monografia</option>
+                            <option value="tese">Tese</option>
+                            <option value="artigo">Artigo Científico</option>
+                            <option value="projeto">Projeto de Fim de Curso</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Arquivo (PDF, DOC, DOCX) *</label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <div class="file-upload-icon">📄</div>
+                            <div class="file-upload-text">Clique ou arraste o arquivo aqui</div>
+                            <div class="file-upload-hint">Suporta PDF, DOC, DOCX (máx. 50MB)</div>
+                        </div>
+                        <input type="file" id="fileInput" accept=".pdf,.doc,.docx">
+                        <div class="selected-file" id="selectedFile">
+                            <span id="fileName"></span>
+                            <button type="button" class="remove-file" onclick="removeFile()">✕</button>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="window.location.href='pagina-inicial.html'">Cancelar</button>
+                        <button type="submit" class="btn-primary">Enviar Monografia</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>PORTAL DE MONOGRAFIA</h4>
+                <p>Universidade de Ciências e Tecnologia<br>Joaquim Alberto Chissano</p>
+                <p>📍 Maputo, Moçambique</p>
+                <p>📞 +258 873949062</p>
+                <p>✉️ Oriomalloa04@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Links Úteis</h4>
+                <ul>
+                    <li><a href="#">Sobre o Portal</a></li>
+                    <li><a href="#">Perguntas Frequentes</a></li>
+                    <li><a href="#">Normas e Diretrizes</a></li>
+                    <li><a href="#">Suporte Técnico</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Horário de Funcionamento</h4>
+                <p>Segunda - Sexta: 8h - 22h</p>
+                <p>Sábado: 9h - 18h</p>
+                <p>Domingo: 10h - 16h</p>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Sociais</h4>
+                <div class="social-links">
+                   <a href="https://facebook.com/TUAPAGINA" target="_blank">📘 Facebook</a>
+<a href="https://instagram.com/TUAPAGINA" target="_blank">📸 Instagram</a>
+<a href="https://linkedin.com/company/TUAPAGINA" target="_blank">💼 LinkedIn</a>
+<a href="https://twitter.com/TUAPAGINA" target="_blank">🐦 Twitter</a>
+<a href="https://youtube.com/@TUACANAL" target="_blank">▶️ YouTube</a> 
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Portal de Monografia - UCT Joaquim Alberto Chissano. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <button onclick="topFunction()" id="btnTopo" title="Voltar ao topo">↑</button>
+
+    <script>
+        let selectedFile = null;
+
+        // Verificar se o usuário está logado ao carregar a página
+        window.onload = function() {
+            const currentUser = localStorage.getItem('currentUser');
+            const userInfoHeader = document.getElementById('userInfoHeader');
+            const userWelcome = document.getElementById('userWelcome');
+
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                userWelcome.innerHTML = `👋 Olá, ${user.nome || user.email}!`;
+                userInfoHeader.style.display = 'flex';
+            } else {
+                // Se não estiver logado, redirecionar para o login
+                showAlert('Você precisa estar logado para fazer upload!', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html?redirect=upload.html';
+                }, 2000);
+            }
+        };
+
+        // Configurar área de upload
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        fileUploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.add('drag-over');
+        });
+
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.classList.remove('drag-over');
+        });
+
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            const validTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            const maxSize = 50 * 1024 * 1024; // 50MB
+
+            if (!validTypes.includes(file.type)) {
+                showAlert('Tipo de arquivo inválido! Apenas PDF, DOC e DOCX são permitidos.', 'error');
+                return;
+            }
+
+            if (file.size > maxSize) {
+                showAlert('Arquivo muito grande! O tamanho máximo é 50MB.', 'error');
+                return;
+            }
+
+            selectedFile = file;
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('selectedFile').classList.add('show');
+            showAlert('Arquivo selecionado com sucesso!', 'success');
+        }
+
+        function removeFile() {
+            selectedFile = null;
+            fileInput.value = '';
+            document.getElementById('selectedFile').classList.remove('show');
+        }
+
+        // Submissão do formulário
+        document.getElementById('uploadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                showAlert('Você precisa estar logado para fazer upload!', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html?redirect=upload.html';
+                }, 2000);
+                return;
+            }
+
+            if (!selectedFile) {
+                showAlert('Por favor, selecione um arquivo para upload!', 'error');
+                return;
+            }
+
+            // Coletar dados do formulário
+            const formData = {
+                id: Date.now(),
+                title: document.getElementById('title').value,
+                author: document.getElementById('author').value,
+                year: document.getElementById('year').value,
+                course: document.getElementById('course').value,
+                advisor: document.getElementById('advisor').value,
+                abstract: document.getElementById('abstract').value,
+                category: document.getElementById('category').value,
+                fileName: selectedFile.name,
+                fileSize: selectedFile.size,
+                uploadDate: new Date().toISOString(),
+                userId: JSON.parse(currentUser).email || JSON.parse(currentUser).id
+            };
+
+            // Validar campos obrigatórios
+            if (!formData.title || !formData.author || !formData.year || !formData.category) {
+                showAlert('Por favor, preencha todos os campos obrigatórios!', 'error');
+                return;
+            }
+
+            // Salvar no localStorage (simulação - em produção seria envio para backend)
+            let uploads = JSON.parse(localStorage.getItem('userUploads') || '[]');
+            uploads.push(formData);
+            localStorage.setItem('userUploads', JSON.stringify(uploads));
+
+            // Limpar formulário
+            showAlert('Upload realizado com sucesso! Sua monografia será analisada pela equipe.', 'success');
+            setTimeout(() => {
+                window.location.href = 'pagina-inicial.html';
+            }, 3000);
+        });
+
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('alertMessage');
+            alertDiv.textContent = message;
+            alertDiv.className = `alert alert-${type} show`;
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            showAlert('Você saiu da sua conta!', 'success');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+        }
+
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        window.onscroll = function() {
+            let btn = document.getElementById("btnTopo");
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+    </script>
+</body>
+</html>

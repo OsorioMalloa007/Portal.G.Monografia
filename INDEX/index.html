@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTAL DE MONOGRAFIA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
+</head> 
+<body>
+    
+    <box class="box">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-img">
+                    <img src="../img/images.png" alt="Logo da Univercidade">
+                </div>
+            </div>
+        </div>
+    <div class="titles">
+        <h1>PORTAL DE MONOGRAFIA</h1>
+        <h2>UNIVERCIDAE DE CIENCIAS E TECNOLOGIA JOAQUEM ALBERTO CHISSANO</h2>
+    </div>
+      
+    <div class="nav-links">
+      <a href="index.html">Início</a>
+                <a href="cadastro.html">Cadastro</a>
+                <a href="login.html">Login</a>
+                <a href="sobre.html" class="active">Sobre</a>
+                <a href="language.html">Idioma</a>
+    </div>
+
+    <div class="search-bar" role="search">
+            <input type="text" id="searchInput" placeholder="Pesquisar monografias..." aria-label="Pesquisar">
+            <button onclick="doSearch()" aria-label="Pesquisar">🔍</button>
+        </div>
+ 
+ 
+    </div>
+
+    </header>
+  </box>
+
+  <!-- ═══ BANNER ═══════════════════════════════════════════ -->
+<div class="banner-destaque" style="padding-left:24px;padding-right:24px;">
+    <div class="banner-content">
+        <h3>Repositório Académico Digital</h3>
+        <p>Aceda, partilhe e descarregue monografias, artigos e produção científica da UJAC Joaquim Alberto Chissano.</p>
+        <a href="cadastro.html" class="banner-btn">Começar agora →</a>
+    </div>
+</div>
+    
+<!-- ═══ FILTROS & ORDENAÇÃO ══════════════════════════════ -->
+<div class="filtros-pesquisa" style="margin-left:24px;margin-right:24px;">
+    <div class="filtros-header">
+        <h3>🔎 Filtrar e Ordenar</h3>
+        <div class="sort-btns">
+            <button class="sort-btn active" data-sort="default" onclick="sortCards('default',this)">Padrão</button>
+            <button class="sort-btn" data-sort="az" onclick="sortCards('az',this)">A → Z</button>
+            <button class="sort-btn" data-sort="recent" onclick="sortCards('recent',this)">Mais Recentes</button>
+            <button class="sort-btn" data-sort="old" onclick="sortCards('old',this)">Mais Antigos</button>
+        </div>
+    </div>
+    <div class="filtros-grid">
+        <select class="filtro-select" id="filterArea" aria-label="Filtrar por área">
+            <option value="">Todas as áreas</option>
+            <option value="repositório">Repositório</option>
+            <option value="recursos">Recursos</option>
+            <option value="institucional">Institucional</option>
+            <option value="investigação">Investigação</option>
+        </select>
+        <select class="filtro-select" id="filterYear" aria-label="Filtrar por ano">
+            <option value="">Todos os anos</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+        </select>
+        <button class="filtro-btn" onclick="applyFilters()">Aplicar filtros</button>
+        <button class="filtro-btn" style="background:var(--bg2);color:var(--text-mid);border:1.5px solid var(--border);" onclick="resetFilters()">Limpar</button>
+    </div>
+    <div class="results-count" id="resultsCount">A mostrar todos os resultados</div>
+</div>
+ 
+    
+
+    <!-- Exemplo de cards com imagens -->
+    <div class="monografias-container">
+        <h2 class="section-title">Repositorio</h2>
+        
+        <div class="cards-container">
+            <div class="card">
+                <img src="../img/biblioteca.avif" alt="Monografia" class="card-img">
+                <h3>Biblioteca Digital</h3>
+                <p>Autor: João Silva</p>
+                <p>Ano: 2024</p>
+                <a href="#" class="btn">Ver mais</a>
+            </div>
+
+            <div class="card">
+                <img src="../img/apload-1481564527-612x612.webp" alt="Monografia" class="card-img">
+                <h3>Upload</h3>
+                <p>Clique para enviar  o seu arquivo</p>
+             <a href="#" class="btn">Ver mais</a>
+            </div>
+
+            <div class="card">
+                <img src="../img/baixar-2165633927-2048x2048.jpg" alt="Monografia" class="card-img">
+                <h3>Download</h3>
+                <p>Autor: Pedro Costa</p>
+                <p>Ano: 2023</p>
+                <a href="#" class="btn">Ver mais</a>
+            </div>
+
+             <div class="card">
+                <img src="../img/rescursos de apredizagem-1919863292-2048x2048.jpg" alt="Monografia" class="card-img">
+                <h3>Recursos de Aprendizagem</h3>
+                <p>Autor: Maria Santos</p>
+                <p>Ano: 2024</p>
+                <a href="#" class="btn">Ver mais</a>
+            </div>
+
+            <div class="card">
+                <img src="../img/institucional-1349104991-612x612.webp" alt="Monografia" class="card-img">
+                <h3>Documentos Institucionais</h3>
+                <p>Autor: Pedro Costa</p>
+                <p>Ano: 2023</p>
+                <a href="#" class="btn">Ver mais</a>
+            </div>
+
+            <div class="card">
+                <img src="../img/monografias mais acessadas-1728917330549-95adf1ba1fb8.avif" alt="Monografia" class="card-img">
+                <h3>Monografias Mais Acessadas</h3>
+                <p>Autor: Pedro Costa</p>
+                <p>Ano: 2023</p>
+                <a href="#" class="btn">Ver mais</a>
+            </div>
+
+            <div class="card">
+                <img src="../img/orientador-1740818576337-774016913c01.avif" alt="Monografia" class="card-img">
+                <h3>Area do Orientador</h3>
+                <p>Autor: Pedro Costa</p>
+                <p>Ano: 2023</p>
+                <a href="#" class="btn">Ver mais</a>
+            </div>
+
+
+
+             <div class="card">
+                <img src="../img/producao cientifica-2212860064-612x612.jpg" alt="Monografia" class="card-img">
+                <h3>Produção Científica</h3>
+                <p>Autor: Pedro Costa</p>
+                <p>Ano: 2023</p>
+                <a href="#" class="btn">Ver mais</a>
+            </div>
+        </div>
+    </div>
+
+    
+
+    
+
+    <!-- Seção de Notícias e Atualizações -->
+    <div class="noticias-container">
+        <h2 class="section-title">📰 Novidades do Portal</h2>
+        <div class="noticias-grid">
+            <div class="noticia-card">
+                <div class="noticia-data">15 Março 2024</div>
+                <h3>Novo sistema de busca inteligente</h3>
+                <p>Implementamos IA para ajudar na localização de monografias por assunto</p>
+                <a href="#">Leia mais →</a>
+            </div>
+            <div class="noticia-card">
+                <div class="noticia-data">10 Março 2024</div>
+                <h3>Parceria com bibliotecas internacionais</h3>
+                <p>Acesso a mais de 10.000 documentos estrangeiros</p>
+                <a href="#">Leia mais →</a>
+            </div>
+            <div class="noticia-card">
+                <div class="noticia-data">05 Março 2024</div>
+                <h3>Webinar: Como elaborar sua monografia</h3>
+                <p>Inscreva-se para o evento online do dia 20/03</p>
+                <a href="#">Leia mais →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé / Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>PORTAL DE MONOGRAFIA</h4>
+                <p>Universidade de Ciências e Tecnologia<br>Joaquim Alberto Chissano</p>
+                <p>📍 Maputo, Moçambique</p>
+                <p>📞 +258 873949062</p>
+                <p>✉️ Oriomalloa04@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Links Úteis</h4>
+                <ul>
+                    <li><a href="#">Sobre o Portal</a></li>
+                    <li><a href="#">Perguntas Frequentes</a></li>
+                    <li><a href="#">Normas e Diretrizes</a></li>
+                    <li><a href="#">Suporte Técnico</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Horário de Funcionamento</h4>
+                <p>Segunda - Sexta: 8h - 22h</p>
+                <p>Sábado: 9h - 18h</p>
+                <p>Domingo: 10h - 16h</p>
+            </div>
+            <div class="footer-section">
+               <h4>Redes Sociais</h4>
+                <div class="social-links">
+                   <a href="https://facebook.com/TUAPAGINA" target="_blank">📘 Facebook</a>
+<a href="https://instagram.com/TUAPAGINA" target="_blank">📸 Instagram</a>
+<a href="https://linkedin.com/company/TUAPAGINA" target="_blank">💼 LinkedIn</a>
+<a href="https://twitter.com/TUAPAGINA" target="_blank">🐦 Twitter</a>
+<a href="https://youtube.com/@TUACANAL" target="_blank">▶️ YouTube</a> 
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Portal de Monografia - UJAC Joaquim Alberto Chissano. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <button onclick="topFunction()" id="btnTopo" title="Voltar ao topo">↑</button>
+
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre - Portal de Monografia UCT</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Estilos específicos para a página Sobre */
+        
+        /* ── SOBRE CONTAINER ────────────────────────────────────── */
+        .sobre-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 24px;
+        }
+
+        /* ── HERO SECTION ───────────────────────────────────────── */
+        .hero-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, var(--violet) 100%);
+            border-radius: var(--radius-lg);
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .hero-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* ── CARDS DE FUNÇÕES ───────────────────────────────────── */
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--navy);
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .funcoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card-funcao {
+            background: var(--surface);
+            padding: 35px 25px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-funcao::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--navy), var(--gold), var(--violet));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition);
+        }
+
+        .card-funcao:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-funcao:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .card-funcao h3 {
+            color: var(--violet);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card-funcao p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ── ESTATÍSTICAS ───────────────────────────────────────── */
+        .stats-sobre {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .stat-item {
+            background: var(--surface);
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-mid);
+            font-weight: 500;
+        }
+
+        /* ── MISSÃO/VISÃO/VALORES ───────────────────────────────── */
+        .missao-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .missao-card {
+            background: linear-gradient(135deg, var(--violet-pale) 0%, var(--surface) 100%);
+            padding: 35px 25px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .missao-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .missao-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .missao-card h3 {
+            color: var(--navy);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .missao-card p {
+            color: var(--text-mid);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ── EQUIPE ─────────────────────────────────────────────── */
+        .equipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .membro-card {
+            background: var(--surface);
+            padding: 30px 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .membro-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .membro-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--navy), var(--violet));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+        }
+
+        .membro-card h4 {
+            color: var(--navy);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .membro-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .membro-funcao {
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* ── RESPONSIVO ─────────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 40px 20px;
+            }
+
+            .hero-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .funcoes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .missao-container {
+                grid-template-columns: 1fr;
+            }
+
+            .equipe-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ HEADER (igual ao index.html) ═══════════════════════════════ -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-img">
+                    <img src="../img/images.png" alt="Logo da Universidade">
+                </div>
+            </div>
+            <div class="titles">
+                <h1>PORTAL DE MONOGRAFIA</h1>
+                <h2>UNIVERSIDADE DE CIÊNCIAS E TECNOLOGIA JOAQUIM ALBERTO CHISSANO</h2>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Início</a>
+                <a href="cadastro.html">Cadastro</a>
+                <a href="login.html">Login</a>
+                <a href="sobre.html" class="active">Sobre</a>
+                <a href="language.html">Idioma</a>
+            </div>
+            <div class="search-bar" role="search">
+                <input type="text" id="searchInput" placeholder="Pesquisar monografias..." aria-label="Pesquisar">
+                <button onclick="doSearch()" aria-label="Pesquisar">🔍</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══ CONTEÚDO SOBRE ═══════════════════════════════════════════ -->
+    <div class="sobre-container">
+        
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1>📚 Sobre o Repositório Académico Digital</h1>
+            <p>Uma plataforma desenvolvida para armazenar, organizar e disponibilizar trabalhos científicos como monografias, teses e artigos da UCT Joaquim Alberto Chissano.</p>
+        </div>
+
+        <!-- Funcionalidades -->
+        <h2 class="section-title">✨ O que oferecemos</h2>
+        <div class="funcoes-grid">
+            <div class="card-funcao">
+                <div class="card-icon">📥</div>
+                <h3>Submissão de Trabalhos</h3>
+                <p>Permite que estudantes e pesquisadores façam upload das suas monografias, teses e projetos académicos.</p>
+            </div>
+
+            <div class="card-funcao">
+                <div class="card-icon">🔍</div>
+                <h3>Pesquisa Inteligente</h3>
+                <p>Os utilizadores podem pesquisar trabalhos por título, autor, área do conhecimento ou palavras-chave.</p>
+            </div>
+
+            <div class="card-funcao">
+                <div class="card-icon">📂</div>
+                <h3>Organização por Área</h3>
+                <p>Os documentos são organizados por área do conhecimento, curso e ano de publicação.</p>
+            </div>
+
+            <div class="card-funcao">
+                <div class="card-icon">⬇️</div>
+                <h3>Download Gratuito</h3>
+                <p>Permite descarregar documentos académicos em formato digital de forma livre e gratuita.</p>
+            </div>
+
+            <div class="card-funcao">
+                <div class="card-icon">⭐</div>
+                <h3>Favoritos</h3>
+                <p>Os utilizadores podem guardar trabalhos importantes para consulta posterior.</p>
+            </div>
+
+            <div class="card-funcao">
+                <div class="card-icon">🌐</div>
+                <h3>Acesso Livre</h3>
+                <p>Qualquer pessoa pode aceder aos conteúdos do repositório, promovendo o conhecimento aberto.</p>
+            </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="stats-sobre">
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Monografias Publicadas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1500+</div>
+                <div class="stat-label">Usuários Ativos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Áreas do Conhecimento</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Orientadores</div>
+            </div>
+        </div>
+
+        <!-- Missão, Visão e Valores -->
+        <h2 class="section-title">🎯 Nossa Identidade</h2>
+        <div class="missao-container">
+            <div class="missao-card">
+                <div class="missao-icon">🎯</div>
+                <h3>Missão</h3>
+                <p>Promover o acesso livre ao conhecimento científico, disponibilizando a produção académica da UCT Joaquim Alberto Chissano para a sociedade.</p>
+            </div>
+            <div class="missao-card">
+                <div class="missao-icon">👁️</div>
+                <h3>Visão</h3>
+                <p>Ser o maior repositório digital de referência em Moçambique, reconhecido pela qualidade e abrangência do acervo académico.</p>
+            </div>
+            <div class="missao-card">
+                <div class="missao-icon">💎</div>
+                <h3>Valores</h3>
+                <p>Transparência, Inovação, Excelência Académica, Acesso Livre ao Conhecimento e Compromisso com a Educação.</p>
+            </div>
+        </div>
+
+        <!-- Equipe -->
+        <h2 class="section-title">👥 Equipa do Projeto</h2>
+        <div class="equipe-grid">
+            <div class="membro-card">
+                <div class="membro-avatar">👨‍🏫</div>
+                <h4>Prof. Dr. Carlos Mendes</h4>
+                <p>Coordenador do Repositório</p>
+                <div class="membro-funcao">Docente Orientador</div>
+            </div>
+            <div class="membro-card">
+                <div class="membro-avatar">👩‍💻</div>
+                <h4>Ana Paula Santos</h4>
+                <p>Desenvolvedora Full Stack</p>
+                <div class="membro-funcao">Arquitetura do Sistema</div>
+            </div>
+            <div class="membro-card">
+                <div class="membro-avatar">📚</div>
+                <h4>Maria da Graça</h4>
+                <p>Bibliotecária Chefe</p>
+                <div class="membro-funcao">Curadoria de Conteúdo</div>
+            </div>
+            <div class="membro-card">
+                <div class="membro-avatar">🔧</div>
+                <h4>João Ricardo</h4>
+                <p>Suporte Técnico</p>
+                <div class="membro-funcao">Manutenção do Sistema</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ FOOTER ═══════════════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>PORTAL DE MONOGRAFIA</h4>
+                <p>Universidade de Ciências e Tecnologia<br>Joaquim Alberto Chissano</p>
+                <p>📍 Maputo, Moçambique</p>
+                <p>📞 +258 873949062</p>
+                <p>✉️ Oriomalloa04@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Links Úteis</h4>
+                <ul>
+                    <li><a href="#">Sobre o Portal</a></li>
+                    <li><a href="#">Perguntas Frequentes</a></li>
+                    <li><a href="#">Normas e Diretrizes</a></li>
+                    <li><a href="#">Suporte Técnico</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Horário de Funcionamento</h4>
+                <p>Segunda - Sexta: 8h - 22h</p>
+                <p>Sábado: 9h - 18h</p>
+                <p>Domingo: 10h - 16h</p>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Sociais</h4>
+                <div class="social-links">
+                    <a href="#">📘 Facebook</a>
+                    <a href="#">📸 Instagram</a>
+                    <a href="#">💼 LinkedIn</a>
+                    <a href="#">🐦 Twitter</a>
+                    <a href="#">▶️ YouTube</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Portal de Monografia - UCT Joaquim Alberto Chissano. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <button onclick="topFunction()" id="btnTopo" title="Voltar ao topo">↑</button>
+
+    <script>
+        // Função de busca (redireciona para index)
+        window.doSearch = function() {
+            const searchTerm = document.getElementById('searchInput').value;
+            if (searchTerm.trim()) {
+                window.location.href = `index.html?busca=${encodeURIComponent(searchTerm)}`;
+            }
+        };
+
+        // Botão voltar ao topo
+        window.onscroll = function() {
+            let btn = document.getElementById("btnTopo");
+            if (btn) {
+                if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                    btn.style.display = "block";
+                } else {
+                    btn.style.display = "none";
+                }
+            }
+        };
+
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
